@@ -1,0 +1,63 @@
+-- MySQL dump 10.13  Distrib 8.0.45, for Win64 (x86_64)
+--
+-- Host: localhost    Database: bloodbankmanagement
+-- ------------------------------------------------------
+-- Server version	8.0.44
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `blood`
+--
+
+DROP TABLE IF EXISTS `blood`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `blood` (
+  `Blood_unit_ID` int NOT NULL,
+  `Blood_Group` varchar(5) DEFAULT NULL,
+  `donor_id` int NOT NULL,
+  `Patient_id` int DEFAULT NULL,
+  `bank_ID` int NOT NULL,
+  `Analyst_ID` int NOT NULL,
+  PRIMARY KEY (`Blood_unit_ID`),
+  KEY `donor_id` (`donor_id`),
+  KEY `Patient_id` (`Patient_id`),
+  KEY `bank_ID` (`bank_ID`),
+  KEY `Analyst_ID` (`Analyst_ID`),
+  CONSTRAINT `blood_ibfk_1` FOREIGN KEY (`donor_id`) REFERENCES `donor` (`donor_id`),
+  CONSTRAINT `blood_ibfk_2` FOREIGN KEY (`Patient_id`) REFERENCES `patient` (`Patient_id`),
+  CONSTRAINT `blood_ibfk_3` FOREIGN KEY (`bank_ID`) REFERENCES `bloodbank` (`bank_ID`),
+  CONSTRAINT `blood_ibfk_4` FOREIGN KEY (`Analyst_ID`) REFERENCES `clinicalanalyst` (`Analyst_ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `blood`
+--
+
+LOCK TABLES `blood` WRITE;
+/*!40000 ALTER TABLE `blood` DISABLE KEYS */;
+INSERT INTO `blood` VALUES (8001,'A+',7001,5001,4001,1001),(8002,'B+',7002,5002,4002,1002),(8003,'O+',7003,NULL,4003,1003),(8004,'AB-',7004,5004,4004,1004),(8005,'A-',7005,5005,4005,1005),(8006,'B-',7006,NULL,4006,1006),(8007,'O-',7007,5007,4007,1007),(8008,'A+',7008,5008,4008,1008),(8009,'B+',7009,NULL,4009,1009),(8010,'O+',7010,5010,4010,1010),(8011,'AB+',7011,5011,4011,1011),(8012,'A-',7012,NULL,4012,1012),(8013,'B-',7013,5013,4013,1013),(8014,'O-',7014,5014,4014,1014),(8015,'A+',7015,NULL,4015,1015),(8016,'B+',7016,5016,4016,1016),(8017,'O+',7017,5017,4017,1017),(8018,'AB-',7018,NULL,4018,1018),(8019,'A-',7019,5019,4019,1019),(8020,'B-',7020,5020,4020,1020);
+/*!40000 ALTER TABLE `blood` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-05-06 15:35:33
